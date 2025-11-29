@@ -7,6 +7,6 @@ route.get('/product', getproduct)
 route.get('/product/:id', getproductById)
 route.post('/product', postproduct)
 route.put('/product/:id', updateproduct)
-route.delete('/product', deleteProduct)
+route.delete('/product/:id', deleteProduct)
 
 module.exports = route

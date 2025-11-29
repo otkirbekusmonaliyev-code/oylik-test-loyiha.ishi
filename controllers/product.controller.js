@@ -24,27 +24,42 @@ function getproduct(req, res) {
 function postproduct(req, res){
     const product = readFile("./product.json")
     const users = readFile('./users.json')
-    const {price, stock} = req.body
-    if(!(price && stock)) return res.json({
+    const {name, price, stock} = req.body
+    if(!(name && price && stock)) return res.json({
         message: "price and stock required"
     })
     
-    const products = product.find(el => el.id == product.id)
+    const products = product.find(el => el.price == price)
     if(!products) res.json({
         status: 404,
         message: "product not found in this id"
     })
+
+    if (price <= 0) {
+        return res.json({
+            status: 400,
+            message: "Price must be greater than 0"
+        });
+    }
+    
+    if (stock <= 0) {
+        return res.json({
+            status: 400,
+            message: "Stock must be greater than 0"
+        });
+    }
+
     let newProduct = {
         id: product[product.length - 1] ? product[product.length - 1].id + 1 : 1,
-        name,
-        price: price = price > 0 ? product.price : res.json({message: "Xatoluu"}),
-        stock: stock = stock > 0 ? product.stock : res.json({message: "Xatoluu"})
+        name: name,
+        price: price,
+        stock: stock
         
     }
     product.push(newProduct)
     writeFile('./product.json', product)
 
-    return res.json({
+    res.json({
         status: 200,
         message: "Success",
         newProduct
@@ -63,7 +78,7 @@ function getproductById(req, res){
 
     res.json({
         message: "Success",
-        user
+        products
     })
 }
 
@@ -91,7 +106,9 @@ function deleteProduct(req, res){
 	let products = product.filter(el => el.id != req.params.id)
 	writeFile('./product.json', products)
 
-    products = !products.length ? res.json({message: "success delete of products"}) : res.json({message: "error delete of products"})
+    res.json({
+		message: "success delete of product"
+	})
 }
 
 module.exports = {

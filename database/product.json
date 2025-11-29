@@ -3,12 +3,66 @@
         "id": 1,
         "name": "Olma",
         "price": 5000,
-        "stock": 15
+        "stock": 9
     },
     {
         "id": 2,
         "name": "banan",
         "price": 7000,
         "stock": 9
+    },
+    {
+        "id": 3,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 4,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 5,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 6,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 7,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 8,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 9,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 10,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
+    },
+    {
+        "id": 12,
+        "name": " Olcha",
+        "price": 5000,
+        "stock": 5
     }
 ]
